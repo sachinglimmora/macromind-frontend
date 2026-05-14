@@ -12,30 +12,30 @@ interface CardProps {
 }
 
 const accentBorderColors: Record<string, string> = {
-  green: 'hover:border-emerald-500/40',
-  blue: 'hover:border-blue-500/40',
-  purple: 'hover:border-purple-500/40',
-  amber: 'hover:border-amber-500/40',
-  cyan: 'hover:border-cyan-500/40',
-  red: 'hover:border-red-500/40',
+  green: 'hover:border-emerald-300',
+  blue: 'hover:border-blue-300',
+  purple: 'hover:border-purple-300',
+  amber: 'hover:border-amber-300',
+  cyan: 'hover:border-cyan-300',
+  red: 'hover:border-red-300',
 };
 
-const accentGlowColors: Record<string, string> = {
-  green: 'hover:shadow-[0_0_20px_rgba(16,185,129,0.08)]',
-  blue: 'hover:shadow-[0_0_20px_rgba(59,130,246,0.08)]',
-  purple: 'hover:shadow-[0_0_20px_rgba(139,92,246,0.08)]',
-  amber: 'hover:shadow-[0_0_20px_rgba(245,158,11,0.08)]',
-  cyan: 'hover:shadow-[0_0_20px_rgba(6,182,212,0.08)]',
-  red: 'hover:shadow-[0_0_20px_rgba(239,68,68,0.08)]',
+const accentTopBar: Record<string, string> = {
+  green: 'from-emerald-500 to-emerald-300',
+  blue: 'from-blue-600 to-blue-400',
+  purple: 'from-purple-600 to-purple-400',
+  amber: 'from-amber-500 to-amber-300',
+  cyan: 'from-cyan-600 to-cyan-400',
+  red: 'from-red-600 to-red-400',
 };
 
 const accentTextColors: Record<string, string> = {
-  green: 'text-emerald-400',
-  blue: 'text-blue-400',
-  purple: 'text-purple-400',
-  amber: 'text-amber-400',
-  cyan: 'text-cyan-400',
-  red: 'text-red-400',
+  green: 'text-emerald-700',
+  blue: 'text-blue-700',
+  purple: 'text-purple-700',
+  amber: 'text-amber-700',
+  cyan: 'text-cyan-700',
+  red: 'text-red-700',
 };
 
 export default function Card({ title, subtitle, children, className, accent, id }: CardProps) {
@@ -43,29 +43,40 @@ export default function Card({ title, subtitle, children, className, accent, id 
     <div
       id={id}
       className={cn(
-        'rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5',
-        'transition-all duration-300 ease-out',
-        'hover:bg-[var(--bg-card-hover)]',
-        'backdrop-blur-sm bg-opacity-80',
+        'group relative overflow-hidden rounded-xl border border-[var(--border)] p-5',
+        'shadow-[var(--shadow-card)] transition-all duration-300 ease-out',
+        'hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-[2px] hover:border-[var(--border-strong)]',
         accent && accentBorderColors[accent],
-        accent && accentGlowColors[accent],
         className
       )}
+      style={{
+        background:
+          'linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%)',
+      }}
     >
+      {accent && (
+        <span
+          aria-hidden
+          className={cn(
+            'absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r opacity-80',
+            accentTopBar[accent]
+          )}
+        />
+      )}
       {(title || subtitle) && (
         <div className="mb-4">
           {title && (
             <h3
               className={cn(
-                'text-sm font-semibold tracking-wide uppercase',
-                accent ? accentTextColors[accent] : 'text-[var(--text-secondary)]'
+                'text-[11px] font-bold tracking-[0.14em] uppercase',
+                accent ? accentTextColors[accent] : 'text-[var(--text-muted)]'
               )}
             >
               {title}
             </h3>
           )}
           {subtitle && (
-            <p className="mt-0.5 text-xs text-[var(--text-muted)]">{subtitle}</p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">{subtitle}</p>
           )}
         </div>
       )}

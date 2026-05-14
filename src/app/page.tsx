@@ -97,14 +97,15 @@ export default function Home() {
       {/* Header */}
       <div>
         <div className="flex items-center gap-3 mb-2">
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h1 className="text-[28px] font-bold tracking-tight text-[var(--text-primary)]">
             MacroMind Dashboard
           </h1>
           <Badge variant="success">System Online</Badge>
         </div>
-        <p className="text-sm text-[var(--text-muted)]">
+        <p className="text-sm text-[var(--text-secondary)]">
           AGI-powered global financial intelligence. Real-time analysis across markets, scenarios, and risk vectors.
         </p>
+        <div className="hero-divider mt-3" />
       </div>
 
       {/* Quick Stats */}
@@ -133,18 +134,18 @@ export default function Home() {
               <Card accent={mod.accent} className="h-full">
                 <div className="flex items-start gap-4">
                   <div
-                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)]"
+                    className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-gradient-to-br from-slate-50 to-white shadow-[var(--shadow-xs)] transition-all group-hover:scale-105"
                   >
-                    <mod.icon className="h-5 w-5 text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors" />
+                    <mod.icon className="h-5 w-5 text-[var(--text-secondary)] group-hover:text-blue-700 transition-colors" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                      <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
                         {mod.title}
                       </h3>
-                      <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="h-3.5 w-3.5 text-blue-600 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                     </div>
-                    <p className="mt-1 text-xs text-[var(--text-muted)] leading-relaxed">
+                    <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
                       {mod.description}
                     </p>
                   </div>
@@ -156,22 +157,22 @@ export default function Home() {
       </div>
 
       {/* Status Footer */}
-      <div className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-5 py-3">
+      <div className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-5 py-3 shadow-[var(--shadow-card)]">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]" />
-            <span className="text-xs font-medium text-[var(--text-muted)]">All Systems Operational</span>
+            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse-live" />
+            <span className="text-xs font-medium text-[var(--text-secondary)]">All Systems Operational</span>
           </div>
-          <span className="text-[var(--border)]">|</span>
+          <span className="text-[var(--border-strong)]">|</span>
           <span className="text-xs text-[var(--text-muted)]">
-            Data Feed: <span className="text-emerald-400 font-medium">Connected</span>
+            Data Feed: <span className="text-emerald-700 font-semibold">Connected</span>
           </span>
-          <span className="text-[var(--border)]">|</span>
+          <span className="text-[var(--border-strong)]">|</span>
           <span className="text-xs text-[var(--text-muted)]">
-            AI Engine: <span className="text-purple-400 font-medium">Active</span>
+            AI Engine: <span className="text-purple-700 font-semibold">Active</span>
           </span>
         </div>
-        <span className="text-[10px] font-mono text-[var(--text-muted)]">v1.0.0</span>
+        <span className="text-[10px] font-mono font-semibold text-[var(--text-muted)] tracking-wider">v1.0.0</span>
       </div>
     </div>
   );

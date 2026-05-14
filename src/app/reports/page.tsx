@@ -205,17 +205,50 @@ const FALLBACK_REPORT: MacroReport = {
 // ---------------------------------------------------------------------------
 
 function MetricCard({ metric }: { metric: KeyMetric }) {
+  // Labels arriving as "Section — Metric" are split for visual hierarchy.
+  const hasContext = typeof metric.label === 'string' && metric.label.includes(' — ')
+  const [contextPart, namePart] = hasContext
+    ? metric.label.split(' — ')
+    : ['', metric.label]
+  const trend = (metric.change || '').trim()
+  const hasTrend = trend.length > 0 && trend !== 'Unchanged' && trend !== '-'
+
   return (
-    <div className="flex flex-col gap-1 p-3 rounded-lg bg-[#111827] border border-[#2a3040]/50">
-      <p className="text-xs text-slate-500 uppercase tracking-wider">{metric.label}</p>
-      <p className="text-lg font-bold text-slate-100 tabular-nums">{metric.value}</p>
-      <p
-        className={`text-xs font-medium tabular-nums ${
-          metric.positive ? 'text-emerald-400' : 'text-red-400'
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-white p-4 shadow-[var(--shadow-xs)] transition-all duration-200 hover:-translate-y-[1px] hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-card)]">
+      {/* Accent left bar */}
+      <span
+        aria-hidden
+        className={`absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full ${
+          metric.positive ? 'bg-emerald-500/70' : 'bg-red-500/70'
         }`}
-      >
-        {metric.change}
-      </p>
+      />
+
+      <div className="pl-2.5">
+        {contextPart && (
+          <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--text-faint)] truncate">
+            {contextPart}
+          </p>
+        )}
+        <p
+          className="text-[10.5px] font-semibold uppercase tracking-[0.10em] text-[var(--text-muted)] line-clamp-1"
+          title={namePart}
+        >
+          {namePart}
+        </p>
+        <p className="mt-2 text-[22px] font-bold leading-none tracking-tight text-[var(--text-primary)] tabular-nums">
+          {metric.value}
+        </p>
+        {hasTrend && (
+          <p
+            className={`mt-1.5 inline-flex items-center text-[11px] font-semibold tabular-nums ${
+              metric.positive ? 'text-emerald-700' : 'text-red-700'
+            }`}
+          >
+            <span className="mr-1">{metric.positive ? '▲' : '▼'}</span>
+            {trend}
+          </p>
+        )}
+      </div>
     </div>
   )
 }
@@ -406,7 +439,7 @@ export default function ReportsPage() {
                 <div className="w-1 h-6 bg-blue-400 rounded-full" />
                 <h2 className="text-lg font-bold text-slate-100">Key Metrics</h2>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                 {report.keyMetrics.map((m) => (
                   <MetricCard key={m.label} metric={m} />
                 ))}

@@ -28,42 +28,55 @@ export default function StatCard({
   return (
     <div
       className={cn(
-        'group relative rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5',
-        'transition-all duration-300 ease-out',
-        'hover:bg-[var(--bg-card-hover)]',
-        'hover:shadow-[0_0_20px_rgba(59,130,246,0.06)]',
-        'backdrop-blur-sm bg-opacity-80',
+        'group relative overflow-hidden rounded-xl border border-[var(--border)] p-5',
+        'shadow-[var(--shadow-card)] transition-all duration-300 ease-out',
+        'hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-[2px] hover:border-[var(--border-strong)]',
         className
       )}
+      style={{
+        background:
+          'linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%)',
+      }}
     >
-      {/* Accent top line */}
+      {/* Accent top hairline */}
       <div
-        className="absolute top-0 left-3 right-3 h-px opacity-60"
+        className="absolute top-0 left-0 right-0 h-[3px] opacity-90"
         style={{
           background: accentColor
-            ? `linear-gradient(90deg, transparent, ${accentColor}, transparent)`
+            ? `linear-gradient(90deg, transparent, ${accentColor} 25%, ${accentColor} 75%, transparent)`
             : isPositive
-              ? 'linear-gradient(90deg, transparent, var(--accent-green), transparent)'
-              : 'linear-gradient(90deg, transparent, var(--accent-red), transparent)',
+              ? 'linear-gradient(90deg, transparent, var(--accent-green) 25%, var(--accent-green) 75%, transparent)'
+              : 'linear-gradient(90deg, transparent, var(--accent-red) 25%, var(--accent-red) 75%, transparent)',
         }}
       />
 
-      <div className="flex items-start justify-between">
+      {/* Soft inner glow on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: isPositive
+            ? 'radial-gradient(circle at top right, rgba(4, 120, 87, 0.06), transparent 60%)'
+            : 'radial-gradient(circle at top right, rgba(185, 28, 28, 0.05), transparent 60%)',
+        }}
+      />
+
+      <div className="relative flex items-start justify-between">
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)] mb-2">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-2">
             {label}
           </p>
-          <p className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+          <p className="text-[26px] font-bold tracking-tight text-[var(--text-primary)] tabular-nums leading-none">
             {value}
           </p>
 
           {(change !== undefined || changePercent !== undefined) && (
-            <div className="mt-2 flex items-center gap-2">
+            <div className="mt-3 flex items-center gap-2">
               {change !== undefined && (
                 <span
                   className={cn(
-                    'text-sm font-medium',
-                    isPositive ? 'text-emerald-400' : 'text-red-400'
+                    'text-sm font-semibold tabular-nums',
+                    isPositive ? 'text-emerald-700' : 'text-red-700'
                   )}
                 >
                   {isPositive ? '+' : ''}
@@ -73,13 +86,14 @@ export default function StatCard({
               {changePercent !== undefined && (
                 <span
                   className={cn(
-                    'inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-semibold',
+                    'inline-flex items-center gap-0.5 rounded-md px-2 py-[2px] text-xs font-bold tabular-nums',
                     isPositive
-                      ? 'bg-emerald-500/10 text-emerald-400'
-                      : 'bg-red-500/10 text-red-400'
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : 'bg-red-50 text-red-700 border border-red-200'
                   )}
                 >
-                  {formatPercent(changePercent)}
+                  <span className="text-[10px]">{isPositive ? '▲' : '▼'}</span>
+                  {formatPercent(changePercent).replace(/^[+-]/, '')}
                 </span>
               )}
             </div>
@@ -87,12 +101,12 @@ export default function StatCard({
         </div>
 
         {sparklineData && sparklineData.length > 1 && (
-          <div className="ml-3 flex-shrink-0 opacity-80 group-hover:opacity-100 transition-opacity">
+          <div className="ml-3 flex-shrink-0 opacity-90 group-hover:opacity-100 transition-opacity">
             <MiniChart
               data={sparklineData}
               color={accentColor}
-              height={48}
-              width={100}
+              height={52}
+              width={104}
             />
           </div>
         )}

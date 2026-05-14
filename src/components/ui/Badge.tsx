@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils';
 
-type BadgeVariant = 'success' | 'danger' | 'warning' | 'info';
+type BadgeVariant = 'success' | 'danger' | 'warning' | 'info' | 'neutral';
 
 interface BadgeProps {
   children: React.ReactNode;
@@ -11,17 +11,18 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  success: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
-  danger: 'bg-red-500/15 text-red-400 border-red-500/30',
-  warning: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-  info: 'bg-blue-500/15 text-blue-400 border-blue-500/30',
+  success: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  danger:  'bg-red-50 text-red-700 border-red-200',
+  warning: 'bg-amber-50 text-amber-700 border-amber-200',
+  info:    'bg-blue-50 text-blue-700 border-blue-200',
+  neutral: 'bg-slate-50 text-slate-700 border-slate-200',
 };
 
 export default function Badge({ children, variant = 'info', className }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide',
+        'inline-flex items-center gap-1 rounded-full border px-2.5 py-[3px] text-[11px] font-semibold tracking-wide',
         variantStyles[variant],
         className
       )}

@@ -536,15 +536,16 @@ export default function KnowledgeGraphPage() {
                         width={edge.relationship.length * 6 + 8}
                         height={14}
                         rx={3}
-                        fill="rgba(10,14,23,0.9)"
-                        stroke="rgba(42,48,64,0.6)"
-                        strokeWidth={0.5}
+                        fill="rgba(255,255,255,0.95)"
+                        stroke="rgba(198,207,220,0.9)"
+                        strokeWidth={0.75}
                       />
                       <text
                         x={mx + 4}
                         y={my + 2}
                         fontSize={8}
-                        fill="#94a3b8"
+                        fontWeight={600}
+                        fill="#475467"
                         textAnchor="middle"
                         dominantBaseline="middle"
                       >
@@ -594,7 +595,7 @@ export default function KnowledgeGraphPage() {
                     cy={node.y}
                     r={r}
                     fill={color}
-                    stroke={isSelected ? "#ffffff" : isHov ? NODE_COLORS[node.type] : "rgba(255,255,255,0.1)"}
+                    stroke={isSelected ? "#0b1421" : isHov ? NODE_COLORS[node.type] : "rgba(11,20,36,0.10)"}
                     strokeWidth={isSelected ? 2.5 : isHov ? 2 : 1}
                     style={{ transition: "fill 0.2s, stroke 0.2s" }}
                   />
@@ -605,7 +606,9 @@ export default function KnowledgeGraphPage() {
                     width={node.label.length * 6.4 + 6}
                     height={14}
                     rx={3}
-                    fill="rgba(10,14,23,0.85)"
+                    fill="rgba(255,255,255,0.92)"
+                    stroke="rgba(198,207,220,0.85)"
+                    strokeWidth={0.6}
                   />
                   {/* Label */}
                   <text
@@ -613,7 +616,7 @@ export default function KnowledgeGraphPage() {
                     y={node.y + r + 14}
                     fontSize={10}
                     fontWeight={600}
-                    fill={highlighted ? "#e2e8f0" : "#64748b"}
+                    fill={highlighted ? "#0b1421" : "#98a2b3"}
                     textAnchor="middle"
                     dominantBaseline="middle"
                     style={{ pointerEvents: "none", transition: "fill 0.2s" }}
@@ -630,16 +633,16 @@ export default function KnowledgeGraphPage() {
                         width={120}
                         height={30}
                         rx={6}
-                        fill="rgba(26,31,46,0.95)"
+                        fill="rgba(255,255,255,0.98)"
                         stroke={NODE_COLORS[node.type]}
-                        strokeWidth={1}
+                        strokeWidth={1.25}
                       />
                       <text
                         x={node.x}
                         y={node.y - r - 27}
                         fontSize={9}
                         fontWeight={700}
-                        fill="#e2e8f0"
+                        fill="#0b1421"
                         textAnchor="middle"
                         dominantBaseline="middle"
                       >
@@ -649,7 +652,7 @@ export default function KnowledgeGraphPage() {
                         x={node.x}
                         y={node.y - r - 15}
                         fontSize={8}
-                        fill="#94a3b8"
+                        fill="#667085"
                         textAnchor="middle"
                         dominantBaseline="middle"
                       >
